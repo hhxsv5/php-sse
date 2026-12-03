@@ -10,7 +10,7 @@ Websocket, instead of AJAX request.
 
 ## Installation via Composer([packagist](https://packagist.org/packages/hhxsv5/php-sse))
 
-```BASH
+```Bash
 composer require "hhxsv5/php-sse:~2.0" -vvv
 ```
 
@@ -29,7 +29,7 @@ php -S 127.0.0.1:9001 -t .
 
 ![Demo](https://raw.githubusercontent.com/hhxsv5/php-sse/master/sse.png)
 
-### Javascript demo
+### JavaScript demo
 
 > Client: receiving events from the server.
 
