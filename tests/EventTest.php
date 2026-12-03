@@ -51,4 +51,23 @@ class EventTest extends TestCase
         $this->expectException(StopSSEException::class);
         $event->fill();
     }
+
+    public function testMultilineDataAndCommentsAreEncodedAsSeparateFields()
+    {
+        $event = new Event(function () {
+            return ['id' => '1', 'data' => "first\r\nsecond\rthird\n", 'comment' => "one\ntwo\rthree"];
+        }, '', 0);
+        $event->fill();
+        $this->assertSame(": one\n: two\n: three\nid: 1\ndata: first\ndata: second\ndata: third\ndata: \n\n", (string) $event);
+    }
+
+    public function testIdAndEventCannotInjectFields()
+    {
+        $event = new Event(function () {
+            return ['id' => "one\r\nid: injected\0", 'event' => "news\ndata: injected", 'data' => 'safe'];
+        }, '', 0);
+        $event->fill();
+        $this->assertSame("id: oneid: injected\nevent: newsdata: injected\ndata: safe\n\n", (string) $event);
+    }
+
 }

@@ -83,19 +83,21 @@ class Event
     {
         $event = [];
         if ($this->comment !== '') {
-            $event[] = sprintf(': %s', $this->comment);
+            $comment = str_replace(["\r\n", "\r"], "\n", sprintf('%s', $this->comment));
+            $event[] = ': ' . str_replace("\n", "\n: ", $comment);
         }
         if ($this->id !== '') {
-            $event[] = sprintf('id: %s', $this->id);
+            $event[] = sprintf('id: %s', str_replace(["\r", "\n", "\0"], '', $this->id));
         }
         if ($this->retry > 0) {
             $event[] = sprintf('retry: %s', $this->retry);
         }
         if ($this->event !== '') {
-            $event[] = sprintf('event: %s', $this->event);
+            $event[] = sprintf('event: %s', str_replace(["\r", "\n"], '', $this->event));
         }
         if ($this->data !== '') {
-            $event[] = sprintf('data: %s', $this->data);
+            $data = str_replace(["\r\n", "\r"], "\n", sprintf('%s', $this->data));
+            $event[] = 'data: ' . str_replace("\n", "\ndata: ", $data);
         }
         return implode("\n", $event) . "\n\n";
     }

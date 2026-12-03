@@ -75,6 +75,10 @@ $callback = function () {
 (new SSE(new Event($callback, 'news')))->start();
 ```
 
+Event data and comments may contain multiple lines. Line endings are normalized to LF when serialized. Newline characters are removed from event names and IDs, and NUL characters are removed from IDs, so these values cannot introduce extra SSE fields.
+
+The automatically generated event ID identifies an individual event; it does not provide message replay. To resume after a disconnect, return stable IDs from the callback and use the incoming `Last-Event-ID` request header to retrieve missed events from your application's storage.
+
 ### Symfony and Laravel demo
 
 > Server: Sending events by Laravel or Symfony.
