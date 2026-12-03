@@ -1,4 +1,5 @@
 vendor/
+.phpunit.result.cache
 .idea/
 composer.lock
 examples/*.log

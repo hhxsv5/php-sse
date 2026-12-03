@@ -22,8 +22,11 @@
     "php": ">=5.4"
   },
   "require-dev": {
-    "phpunit/phpunit": "~6.0",
+    "phpunit/phpunit": "^6.5 || ^9.6",
     "swoole/ide-helper": "@dev"
+  },
+  "scripts": {
+    "test": "phpunit"
   },
   "autoload": {
     "psr-4": {

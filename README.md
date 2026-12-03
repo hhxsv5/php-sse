@@ -166,6 +166,12 @@ $server->on('Request', function (Request $request, Response $response) use ($ser
 $server->start();
 ```
 
+## Tests
+
+Run `composer install` followed by `composer test`. The test suite supports PHP 7.x and 8.x; Swoole response behavior is tested with mocks, so the Swoole extension is not required.
+
+PHP 7.0–7.2 require PHPUnit 6, which has published security advisories. On Composer versions that block advisory-affected packages, set `COMPOSER_NO_SECURITY_BLOCKING=1` when installing these development dependencies.
+
 ## License
 
 [MIT](https://github.com/hhxsv5/php-sse/blob/master/LICENSE)
